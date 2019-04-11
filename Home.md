@@ -10,10 +10,10 @@ The initial assembly of the genome is the largest bottleneck being very time con
 The sequence data consists of PacBio long reads. The genome will be assembled using Canu, approximate runtime is 17h on 4 cores. 
 
 ### Correction
-The assembly will be corrected with Illumina short reads using Pilon, approximate time is 30 min on 2 cores.
+The assembly will be corrected with Illumina short reads using Pilon, approximate time is 30 min on 2 cores. Prior to this step, we need to align the paired-end short reads to the assembly using BWA-MEM.
 
-### Quality assessment
-Asses the assembly with statistics such as N50. 
+### Assembly evaluation
+We will run MUMer and BCFtools to evaluate the assembly. 
 
 ## Structural and functional annotation.
 These stepps are entirely dependent on the genome assembly.
