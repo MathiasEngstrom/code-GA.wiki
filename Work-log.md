@@ -4,6 +4,6 @@
 Created file structure in UPPMAX. Made shell script (canu_assembly_v1_2019-04-04.sh) to assemble using canu.
 
 ## 2019-04-05
-Looked at the assembly, looked fine as far as I could see. Made shellscript to align short reads to the assembly 
+Looked at the assembly scaffold-11.contigs.fasta, looked fine as far as I could see. Made shellscript (bwa-mem_alignment_v1_2019-04-05.sh) to align short reads to the assembly. Saved in blabla.sam
 
 ## 2019-04-11
