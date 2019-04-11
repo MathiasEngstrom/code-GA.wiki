@@ -7,3 +7,4 @@ Created file structure in UPPMAX. Made shell script (canu_assembly_v1_2019-04-04
 Looked at the assembly scaffold-11.contigs.fasta, looked fine as far as I could see. Made shellscript (bwa-mem_alignment_v1_2019-04-05.sh) to align short reads to the assembly. Saved in blabla.sam
 
 ## 2019-04-11
+Started correction with pilon using the illumina short reads. The sam file was converted to bam, and sorted and then indexed. Pilon was then ran with the assembly and the bam filke as input. The pipline is save in sam_to_bam_topilon.sh.
