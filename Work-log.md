@@ -9,3 +9,6 @@ Looked at the assembly scaffold-11.contigs.fasta, looked fine as far as I could 
 ## 2019-04-11
 Started correction with pilon using the illumina short reads. The sam file was converted to bam, and sorted and then indexed. Pilon was then ran with the assembly and the bam filke as input. The pipline is save in sam_to_bam_topilon.sh.
 Performed paired mode trimmomatic trimming on the reads in the untrimmed directory. Both pairs survived.
+
+## 2019-04-12
+Created index with bowtie. Started with alginment with tophat.
