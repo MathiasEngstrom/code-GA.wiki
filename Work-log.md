@@ -12,3 +12,9 @@ Performed paired mode trimmomatic trimming on the reads in the untrimmed directo
 
 ## 2019-04-12
 Created index with bowtie. Started with alginment with tophat.
+
+## 2019-04-24
+Sorted the top hat alignments using samtools.
+
+## 2019-04-25
+Started the genome guided transcriptome assemblies in Trinity using the sorted top hat alignments.
