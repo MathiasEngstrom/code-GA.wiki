@@ -18,3 +18,6 @@ Sorted the top hat alignments using samtools.
 
 ## 2019-04-25
 Started the genome guided transcriptome assemblies in Trinity using the sorted top hat alignments.
+
+## 2019-05-02
+Merged teh tophat output and sorted them and tried trinity again. Deleted BWA sam files to save space, probably not enough though.
