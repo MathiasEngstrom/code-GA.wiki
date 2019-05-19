@@ -20,4 +20,10 @@ Sorted the top hat alignments using samtools.
 Started the genome guided transcriptome assemblies in Trinity using the sorted top hat alignments.
 
 ## 2019-05-02
-Merged teh tophat output and sorted them and tried trinity again. Deleted BWA sam files to save space, probably not enough though.
+Merged the tophat output and sorted them and tried trinity again. Deleted BWA sam files to save space.
+
+## 2019-05-03 to 2019-05-18
+Been stuck at trinity stage, it has been unclear how to merge the files from tophat. Ran trinity with all files merged and moved to the maker pipeline with the output. Maker works fine for the first run, returns about 1000 genes. However, running maker with the hmm from SNAP doesn't seem to work properly. Output is generated and all seems fine, but the files genome.ann and genome.dna are empty after performing the commands to create them. We have collectively tried many times with the same error, and after googling this seeems to be a reoccuring error for people and without solution.
+
+## 2019-05-18
+Trying to move forward, ignoring the SNAP stage and starting with augustus. Time is running out.
