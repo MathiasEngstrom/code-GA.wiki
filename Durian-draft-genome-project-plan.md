@@ -1,5 +1,3 @@
-# Durian draft genome project plan
-
 ## Aim of the project
 The aim of the project is to increase the genetic knowledge of the commercial fruit durian. A draft genome will be assembled and annotated to infer gene functions. A differential gene expression analysis between different parts of the fruit, and also between different species will be conducted. This analysis hopes to explain among other things the mechanisms behind the fruits odour. The draft genome can also be used to investigate the evolutionary relationships and evolutionary events of the durian.
 
@@ -13,7 +11,7 @@ The sequence data consists of PacBio long reads. The genome will be assembled us
 The assembly will be corrected with Illumina short reads using Pilon, approximate time is 30 min on 2 cores. Prior to this step, we need to align the paired-end short reads to the assembly using BWA-MEM.
 
 ### Assembly evaluation
-We will run MUMer and BCFtools to evaluate the assembly. 
+We will run MUMer and to evaluate the assembly. 
 
 ## Structural and functional annotation.
 These stepps are entirely dependent on the genome assembly.
