@@ -27,3 +27,6 @@ Been stuck at trinity stage, it has been unclear how to merge the files from top
 
 ## 2019-05-18
 Trying to move forward, ignoring the SNAP stage and starting with augustus. Time is running out.
+
+## 2019-05-20
+Concluded that the assembly is very poor, using quast. This might be the cause of maker not giving any results. Trying with the scaffold assembly from the paper, plus additional protein evidence, 34303 protein sequences from G.arboreum.
