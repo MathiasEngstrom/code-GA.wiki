@@ -30,3 +30,6 @@ Trying to move forward, ignoring the SNAP stage and starting with augustus. Time
 
 ## 2019-05-20
 Concluded that the assembly is very poor, using quast. This might be the cause of maker not giving any results. Trying with the scaffold assembly from the paper, plus additional protein evidence, 34303 protein sequences from G.arboreum.
+
+## 2019-05-21
+SNAP still return 0 genes, now about 700 genes from the initial maker run. Ignoring SNAP and running AUGUSTUS with this output.
