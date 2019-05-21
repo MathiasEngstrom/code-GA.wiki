@@ -1,0 +1,34 @@
+# Organisation
+First a file system was created that contained three mayor directories:
+• data, containing raw-data and derived-data directories. The raw-data with all the raw sequence reads, pac-bio, illumina and transcriptome reads. The derived-data with all assemblies and other data produced from the raw-data.
+• analyses, containing the results from analyses such as genome annotation, quality controls etc.
+• code-GA, containing all shell scripts that were used to run all programs. Connected to github.
+
+# Assemblies and analyses
+## Genome assembly
+###  Long read assembly with Canu
+The genome assembly was done with canu using default settings, except for correctedErrorRate parameter which was set to 1% below default, as suggested by the documentation if you had very high coverage which we had, 150x. The following code was ran:
+
+`canu \`
+`-p scaffold-11 -d /home/maen5548/genome-analysis-2019/data/derived-data/scaffold-11_canu_assembly_2019-04-04 \`
+`genomeSize=37m \`
+`correctedErrorRate=0.035 \`
+`-pacbio-raw /home/maen5548/genome-analysis-2019/data/raw-data/pacbio_data/SRR6037732_scaffold_11.fq.gz`
+
+### Correction with Pilon
+Since pacbio sequencing is prone to errors, the assembly was corrected using paired-end illumina reads and pilon. This is done by first mapping the short reads to the assembly using BWA, this was done using the following code:
+
+`bwa mem /home/maen5548/genome-analysis-2019/data/derived-data/scaffold-11_canu_assembly_2019-04-04/scaffold-11.contigs.fasta \`
+`/home/maen5548/genome-analysis-2019/data/raw-data/illumina_data/SRR6058604_scaffold_11.1P.fastq.gz \`
+`/home/maen5548/genome-analysis-2019/data/raw-data/illumina_data/SRR6058604_scaffold_11.2P.fastq.gz \`
+`> /home/maen5548/genome-analysis-2019/data/derived-data/BWA/bwa-mem_alignment_scaffold-11_2019-04-05.sam`
+
+This produces an alignment sam file that needs to be converted to a compressed format bam, this was done with the following code:
+
+The file was then sorted and indexed which is required by pilon:
+
+The bam file was then used in pilon together with the original assembly running the following code:
+
+## Transcriptome assembly
+
+
