@@ -1,8 +1,8 @@
 # Organisation
 First a file system was created that contained three mayor directories:
-• data, containing raw-data and derived-data directories. The raw-data with all the raw sequence reads, pac-bio, illumina and transcriptome reads. The derived-data with all assemblies and other data produced from the raw-data.
-• analyses, containing the results from analyses such as genome annotation, quality controls etc.
-• code-GA, containing all shell scripts that were used to run all programs. Connected to github.
+* data, containing raw-data and derived-data directories. The raw-data with all the raw sequence reads, pac-bio, illumina and transcriptome reads. The derived-data with all assemblies and other data produced from the raw-data.
+* analyses, containing the results from analyses such as genome annotation, quality controls etc.
+* code-GA, containing all shell scripts that were used to run all programs. Connected to github.
 
 # Assemblies and analyses
 ## Genome assembly
