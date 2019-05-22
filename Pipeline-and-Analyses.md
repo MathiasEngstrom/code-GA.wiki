@@ -25,28 +25,50 @@ Since pacbio sequencing is prone to errors, the assembly was corrected using pai
 
 This produces an alignment sam file that needs to be converted to a compressed format bam, this was done with the following code:
 
+`samtools view -S -b BWA-mem_scaffold-11_short_read_alignment_2019-04-05.sam > BWA-mem_scaffold-11_short_read_alignment_2019-04-05.bam`
+
 The file was then sorted and indexed which is required by pilon:
 
+`samtools sort BWA-mem_scaffold-11_short_read_alignment_2019-04-05.bam -o BWA-mem_scaffold-11_short_read_alignment_2019-04-05_sorted.bam`
+
 The bam file was then used in pilon together with the original assembly running the following code:
+
+pilon --genome /home/maen5548/genome-analysis-2019/data/derived-data/scaffold-11_canu_assembly_2019-04-04/scaffold-11.contigs.fasta --bam /home/maen5548/genome-analysis-2019/data/derived-data/BWA/BWA-mem_scaffold-11_short_read_alignment_2019-04-05_sorted.bam --diploid --threads 4 --output /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_pilon_corrected_2019-04-11.fasta
 
 ## Transcriptome assembly
 #Trimming
 One pair of reads were untrimmed and was therefore trimmed in paired mode using trimmomatic as follows:
 
-blala
+`java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE -threads 2 \
+/home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/untrimmed/SRR6040095_scaffold_11.1.fastq.gz \
+/home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/untrimmed/SRR6040095_scaffold_11.2.fastq.gz \
+-baseout SRR6040095_scaffold_11.2.fastq.gz LEADING:3 TRAILING:3`
+
+FastQC was per formed before and after trimming to evaluate the trimming, this provides graphical information about read quality, following command was run in a designated folder:
+
+`fastqc /home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/untrimmed/ /home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/trimmed/`
 
 # Mapping 
-The trimmed paired-end transcripts first have to be mapped individually to the corrected genome assembly using Tophat. Before aligning with Tophat the aligment file was indexed with bowtie by running:
+The trimmed paired-end transcripts first have to be mapped individually to the corrected genome assembly using Tophat. Before aligning with Tophat the transcipt reads files were indexed with bowtie by, in the folder containing the files, running:
 
-blalba
+`bowtie2-build /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_pilon_corrected_2019-04-11.fasta \`
+`scaffold-11_pilon_corrected_2019-04-12`
 
-Tophat was run as follows, creating alignment bam files for each of the transcrit data, stem, root, aril from King Musang and blabla:
+Tophat was run as follows, creating alignment bam files for each of the transcript data, stem, root, aril from King Musang and blabla:
 
-bla bla
+`for file in /home/erol7379/genome_analysis/data/raw_data/transcriptome/trimmed/*_10.1.fastq.gz`
+`do `
+	`file2="$(sed 's/_10\.1/_10.2/' <<<$file)"`
+	`output=$(basename $file)`
+	`tophat -o /home/maen5548/genome-analysis-2019/data/derived data/top_hat_transcript_alignment/tophat_out_${output%.fastq.gz} \`
+	`-p 4 /home/maen5548/genome-analysis-2019/data/derived-data/bowtie_index $file $file2`
+`done`
 
-The alignments were then merged using samtools to create a reference transcriptome assembly using Trinity as follows:
+The alignments were then merged and then sorted using samtools to create a reference transcriptome assembly using Trinity as follows (In the folder containing the alignment files):
 
-bla bla
+`samtools merge merged_tophat_align_2019-05-02.bam *.bam`
+
+`samtools sort merged_tophat_out.bam -o sorted_merged_tophat_align_2019-05-02.bam`
 
 ## Annotation
 The annotation was performed using the assembled transcriptome and protein from a related species G. blabla as evidence and the maker2 pipeline. First we need to create control files for maker by running:
@@ -78,11 +100,11 @@ In the folder with the control files maker was run:
 
 This produces a .maker.output folder. In this folder the following series of commands were run:
 
-`gff3_merge -d my_assembly_datastore_index.log`
+`gff3_merge -d scaffold-11_pilon_corrected_2019-04-11_datastore_index.log`
 
 A new folder was created and following commads run in there:
 
-`maker2zff my_assembly.all.gff`
+`maker2zff scaffold-11_pilon_corrected_2019-04-11.all.gff`
 `fathom genome.ann genome.dna -validate > snap_validate_output.txt`
 
 This outputs necessary files for later steps, and we get information on how many genes were predicted and if there are any errors that need to be removed. We got the result 752 genes, 752 OK, 263 warnings, 0 errors.
@@ -97,7 +119,11 @@ Next step would be to create an HMM using these files and SNAP. This was done by
 
 `hmm-assembler.pl /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_pilon_corrected_2019-04-11.fasta . > scaffold-11_pilon_corrected_2019-04-11.hmm`
 
-Maker was then run, changing the maker_opts.ctl file to only use the hmm for predictions. However, this resulted in 0 genes after performing the susequent steps from above. The reason for this remains unknown, as the files that are used to create genome.ann and genome.dna are not empty, while these become empty. Because of this we moved on with the initial prediction to use in the gene predictor AUGUSTUS.
+Maker was then run, changing the maker_opts.ctl file to only use the hmm for predictions. However, this resulted in 0 genes after performing the susequent steps from above. The reason for this remains unknown, as the files that are used to create genome.ann and genome.dna are not empty, while these become empty. 
+
+Because of a miss in communication, we did not perform an assembly evaluation, but at this point where things started to not work, we did put our assembly through Quast, which revealed that our assembly was quite poor, consisting of about 700 contigs, this also revealed that the parameter correctedErrorRate probaly should not have been lowered, since my assembly was even more fragmented than others with the same scaffold. The scaffold from the paper is in fact 1 contig. To see if this could be the reason behind SNAP failing, we used the scaffold from the paper instead. However, this did not solve the problem. But we continued with this as our assembly anyway in hopes that we could get some better results.
+
+Because of this we moved on with the initial prediction to use in the gene predictor AUGUSTUS.
 
 The file format need to be changed from ZFF to GBK for AUGUSTUS to work with. This was done with a imported perl script:
 
