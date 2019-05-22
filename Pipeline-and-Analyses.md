@@ -30,5 +30,23 @@ The file was then sorted and indexed which is required by pilon:
 The bam file was then used in pilon together with the original assembly running the following code:
 
 ## Transcriptome assembly
+The paired-end transcripts first have to be mapped individually to the corrected genome assembly using Tophat. Before aligning with Tophat the aligment file was indexed with bowtie by running:
 
+blalba
+
+Tophat was run as follows, creating alignment bam files for each of the transcrit data, stem, root, aril from King Musang and blabla:
+
+bla bla
+
+The alignments were then merged using samtools to create a reference transcriptome assembly using Trinity as follows:
+
+bla bla
+
+## Annotation
+The annotation was performed using the assembled transcriptome and protein from a related species G. blabla as evidence and the maker2 pipeline. First we need to create control files for maker by running:
+
+`maker -CTL`
+
+This creates three files.
+ 
 
