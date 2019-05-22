@@ -30,7 +30,13 @@ The file was then sorted and indexed which is required by pilon:
 The bam file was then used in pilon together with the original assembly running the following code:
 
 ## Transcriptome assembly
-The paired-end transcripts first have to be mapped individually to the corrected genome assembly using Tophat. Before aligning with Tophat the aligment file was indexed with bowtie by running:
+#Trimming
+One pair of reads were untrimmed and was therefore trimmed in paired mode using trimmomatic as follows:
+
+blala
+
+# Mapping 
+The trimmed paired-end transcripts first have to be mapped individually to the corrected genome assembly using Tophat. Before aligning with Tophat the aligment file was indexed with bowtie by running:
 
 blalba
 
@@ -47,6 +53,17 @@ The annotation was performed using the assembled transcriptome and protein from 
 
 `maker -CTL`
 
-This creates three files.
- 
+This creates three files:
 
+maker_bopts.ctl
+masker_exe.ctl
+maker_opts.ctl
+ 
+The maker_opts.ctl file was altered like this:
+`genome= /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_from_paper.fasta`
+Specifying the genome to be annotated
+
+`est=/home/maen5548/genome-analysis-2019/data/derived-data/trinity_transcriptome_assemblies/trinity_transcriptome_assembly_out_merged_2019-05-02/Trinity-GG.fasta`
+Specifying the transcriptome assembly used as evidence for the annotation.
+
+`protein= #/home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/g_arboreum_proteins.fasta`
