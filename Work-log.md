@@ -33,3 +33,9 @@ Concluded that the assembly is very poor, using quast. This might be the cause o
 
 ## 2019-05-21
 SNAP still return 0 genes, now about 700 genes from the initial maker run. Ignoring SNAP and running AUGUSTUS with this output.
+
+## 2019-05-23
+Succesul SNAP maker runs, trying augustus. Due to low on time moving on with the annotation gff file from the paper, Augustus hasn't been working before so it is likely that it will fail again. taken from:
+https://www.ncbi.nlm.nih.gov/nuccore/1243892975
+Also downloaded the coding sequences from the same link and ran in eggnogmapper, which will check which proteins they are.
+Moving on to differential expression analysis with the gff annotation file from the paper.
