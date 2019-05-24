@@ -39,3 +39,7 @@ Succesul SNAP maker runs, trying augustus. Due to low on time moving on with the
 https://www.ncbi.nlm.nih.gov/nuccore/1243892975
 Also downloaded the coding sequences from the same link and ran in eggnogmapper, which will check which proteins they are.
 Moving on to differential expression analysis with the gff annotation file from the paper.
+
+## 2019-05-24
+Performed tophat to align RNA seq reads to the genome from the paper. Sorted the accepted_hits.
+Downloaded annotation, changed name of the genome in the gff3 file to match the genome name. Did htseq on all rna read files.
