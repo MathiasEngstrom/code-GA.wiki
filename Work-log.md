@@ -43,3 +43,6 @@ Moving on to differential expression analysis with the gff annotation file from 
 ## 2019-05-24
 Performed tophat to align RNA seq reads to the genome from the paper. Sorted the accepted_hits.
 Downloaded annotation, changed name of the genome in the gff3 file to match the genome name. Did htseq on all rna read files.
+
+## 2019-05-25
+Wrote an r script using deseq2 to produce heatmaps over differential expression. We compared aril with root stem and leaf.
