@@ -167,3 +167,6 @@ We then proceeded to htseq-count, but all reads were mapped to __no_feature init
         `/home/maen5548/genome-analysis-2019/analysis/annotation_from_paper/scaffold-11.gtf > htseq_count_text_$output`
 `done`
   
+Note that samtools default is to sort by coordinates on the chromosome, so this has to be specified with -r pos, since htseq has default sorting by name. The option -t decides which feature is taken into account. This was set to CDS, in retrospect this should probably have been set to exon, as this seems to be standard and the coorect way in a differential expression analysis, m-RNA are basically comprised of exons.
+
+To perform the actual differential expression analysis based on the counts, we wrote an R script using the Dseq2 package. See script differential_expression_GA_2019.R for details.
