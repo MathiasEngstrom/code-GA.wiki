@@ -71,6 +71,33 @@ To find out the functions of the genome, i.e genes etc., we perform a genome ann
 ## Results
 We experienced much difficulties with the software in this analysis. Seemingly random we got 0 genes when using the SNAP hmm model to predict genes. Initially, the only result we got was about 700 genes predicted using the transcriptome and about 34 000 protein sequnces from a related species _G. arboreum_. We initially thought to proceed with only this prediction, but reasoned that it would be more educational to have a annotation which would provide more sensible results. Also we were running out of time and we were uncertain wheter our annotation would work further on. We thus proceeded to use the annotation from the paper to avoid further problems that could cause us to not finish in time. We also downloaded the derived protein sequences that the genes encoded, to perform a functional annotation with EGGnog. This resulted in 2105 identified protein orthologs out of the 2145 sequences submitted. As suspected many of these were enzymes related to metabolism, for example carbohydrate related enzymes.
 
+# Transcriptome assembly evaluation
+Like with the genome assembly, it is important to perform a quality assesment of the transcriptome assembly. Similar properties can be investigated to asses how fragmented the assembly is etc. These basic statistics only give a brief sanity check, and more analyses should in practise be performed to asses the quality.
+
+## Results
+The following output was generated from transrate:
+
+Contig metrics:
+-----------------------------------
+n seqs                        24280
+smallest                        201
+largest                       19410
+n bases                    27272827
+mean len                    1123.26
+n under 200                       0
+n over 1k                      7176
+n over 10k                       34
+n with orf                     5259
+mean orf percent              34.04
+n90                             403
+n70                            1174
+n50                            2463
+n30                            3743
+n10                            6153
+gc                             0.37
+bases n                           0
+proportion n                    0.0
+
 # Differential gene expression analysis
 A common analysis to investigate differences between samples is differential gene expression analysis. This tells us how the genome is expressed in for example different tissues, refelcting the function of these tissues. We decided to perform an analysis to investigate the expression differences between the four different tissues in our samples. These were root, stem, aril and leaf. Again it is hard to hypothsize what we would encounter since we did not have the entire genome. Results that would make sense however, could include chlorophyll related genes being upregulated in the leaves, enzymes related to production of smelly substances in the fruit etc. A common and nice way to present this is by a heatmap. The level of expression is based on the number of reads mapped to each feature of the genome.
 
