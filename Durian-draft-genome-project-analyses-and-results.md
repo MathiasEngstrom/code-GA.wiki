@@ -58,7 +58,7 @@ Figure 1: Cumulative length of the assembly contigs.
 We evaluated the reads quality on one of the transcriptome samples, before and after trimming. This is done to make sure that our reads are of sufficient quality to not provide false information. Trimming removes adapter sequences and the end of reads, which is of poorer quality. We should thus see an improved quality after trimming.
 
 ## Results
-From the plots provided from FastQC we concluded that the reads were of quite good quality even before trimming (Figure 2), but trimming also improved the quality (Figure 3).
+From the plots provided from FastQC we concluded that the reads were of quite good quality, but deteriorating at the end of the sequence (Figure 2), trimming improved the quality (Figure 3).
 
 ![](https://github.com/MathiasEngstrom/code-GA/blob/master/untrimmed_fastqc.PNG)
 Figure 2: Quality score per base before trimming. We want to be within the green zone.
