@@ -2,12 +2,15 @@
 After an assembly has been made, it is important to evaluate the results. A key feature to look at are how fragmented the assembly is. This can be represented by statistics such as N50, and also plots over cumulative contig length. In this project the final genome assembly was evaluated using QUAST, a web based tool that gives the statistics mentioned above and more.
 
 ## Results
-The following are the results from QUAST. The assembly is to my knowledge not terrible with a N50 of 291731 and no no contigs under 1000 bp long. However, compared to the the assembly from the paper, which is a single contig it is very fragmented. It was expected to be more fragmented, since in the article they claim they performed an assembly with CANU but discarded it because it was more fragmented than the FALCON assembly. We discarded our assembly in belief that it was how fragmented it was that caused the problems we experienced with the annotation. This however turned out not to be the problem, and I think our original assembly was to be considered quite adequate.
+The following are the results from QUAST. The assembly is to my knowledge not terrible with a N50 of 291731 and no no contigs under 1000 bp long. However, compared to the the assembly from the paper, which is a single contig it is very fragmented. It was expected to be more fragmented, since in the article they claim they performed an assembly with CANU but discarded it because it was more fragmented than the FALCON assembly. We discarded our assembly in belief that it was how fragmented it was that caused the problems we experienced with the annotation. This however turned out not to be the problem, and I think our original assembly was actually to be considered quite adequate.
 
 Statistics without reference	scaffold_11_pilon_corrected
-contigs	790 \n
-contigs (>= 0 bp)	790 \n
+contigs	790
+
+contigs (>= 0 bp)	790 
+
 contigs (>= 1000 bp)	790
+
 contigs (>= 5000 bp)	756
 
 contigs (>= 10000 bp)	597
@@ -50,3 +53,12 @@ N's per 100 kbp	0
 
 
 ![](https://imgur.com/a/7dQsDwA)
+
+# FastQC evaluation of transcriptome reads
+We evaluated the reads quality on one of the transcriptome samples, before and after trimming. This is done to make sure that our reads are of sufficient quality to not provide false information. Trimming removes adapter sequences and the end of reads, which is of poorer quality. We should thus see an improved quality after trimming.
+
+## Results
+From the plots provided from FastQC we concluded that the reads were of good quality even before trimming, but trimming also improved the quality.
+
+# Annotation
+To find out the functions of the genome, i.e genes etc., we perform a genome annotation. This uses the transciptome and related protein evidence to create models to assign putative genes. It is quite hard to postulate hypothesis for what we might find, since we only have a subset of the entire genome. Things to expect however are general genes necessary for metabolism, and since we are working with a plant, a good sign that we have sensible results would be genes related to photosynthesis, assuming that these are on our part of the genome.
