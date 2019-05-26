@@ -51,9 +51,6 @@ N's	0
 
 N's per 100 kbp	0
 
-![bla](https://imgur.com/scelDpc)
-
-
 # FastQC evaluation of transcriptome reads
 We evaluated the reads quality on one of the transcriptome samples, before and after trimming. This is done to make sure that our reads are of sufficient quality to not provide false information. Trimming removes adapter sequences and the end of reads, which is of poorer quality. We should thus see an improved quality after trimming.
 
