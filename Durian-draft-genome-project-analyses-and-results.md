@@ -17,22 +17,40 @@ contigs (>= 5000 bp)	756
 contigs (>= 10000 bp)	597
 
 contigs (>= 25000 bp)	177
+
 contigs (>= 50000 bp)	74
+
 Largest contig	1615666
+
 Total length	33673363
+
 Total length (>= 0 bp)	33673363
+
 Total length (>= 1000 bp)	33673363
+
 Total length (>= 5000 bp)	33551360
+
 Total length (>= 10000 bp)	32247369
+
 Total length (>= 25000 bp)	25590272
+
 Total length (>= 50000 bp)	22262514
+
 N50	291731
+
 N75	26009
+
 L50	29
+
 L75	164
+
 GC (%)	30.89
-Mismatches	
+
+Mismatches
+	
 N's	0
+
 N's per 100 kbp	0
+
 
 ![](https://imgur.com/a/7dQsDwA)
