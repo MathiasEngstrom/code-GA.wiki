@@ -46,3 +46,5 @@ Downloaded annotation, changed name of the genome in the gff3 file to match the 
 
 ## 2019-05-25
 Wrote an r script using deseq2 to produce heatmaps over differential expression. We compared aril with root stem and leaf.
+Plotted the 35 most divergently expressed genes. Interesting genes to interpret:
+* LOC111283711 chlorophyll a-b binding protein P4 ()
