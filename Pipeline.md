@@ -46,7 +46,7 @@ One pair of reads were untrimmed and was therefore trimmed in paired mode using 
 
 FastQC was performed before and after trimming to evaluate the trimming, this provides graphical information about read quality, following command was run in a designated folder:
 
-`fastqc /home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/untrimmed/ /home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/trimmed/`
+`fastqc -o /home/maen5548/genome-analysis-2019/analysis/01_fastqc /home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/untrimmed/*`
 
 ### Mapping 
 The trimmed paired-end transcripts first have to be mapped individually to the corrected genome assembly using Tophat. Before aligning with Tophat the assembly was indexed with bowtie by, in the folder containing the files, running:
