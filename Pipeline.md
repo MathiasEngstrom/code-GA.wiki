@@ -73,6 +73,10 @@ For trinity we used a genome guided assembly with our genome assembly as referen
 
 `Trinity --genome_guided_bam /home/maen5548/genome-analysis-2019/data/derived-data/top_hat_transcript_alignment_sorted/sorted_merged_tophat_align_2019-05-02.bam --genome_guided_max_intron 10000 --max_memory 20G --CPU 4 --output /home/maen5548/genome-analysis-2019/data/derived-data/trinity_transcriptome_assemblies/trinity_transcriptome_assembly_out_merged_2019-05-02`
 
+To get a hint of the transcriptome assembly transrate was used to get some basic statistics on the assembly (This was in reality performed at a later stage, but it should have been performed here):
+
+`transrate --assembly Trinity-GG.fasta`
+
 ## Annotation
 ### Transcriptome and protein evidence
 The annotation was performed using the assembled transcriptome and protein from a related species G. blabla as evidence and the maker2 pipeline. First we need to create control files for maker by running:
