@@ -7,10 +7,15 @@ The following are the results from QUAST. The assembly is to my knowledge not te
 Statistics without reference	scaffold_11_pilon_corrected
 
 contigs	790
+
 contigs (>= 0 bp)	790
+
 contigs (>= 1000 bp)	790
+
 contigs (>= 5000 bp)	756
+
 contigs (>= 10000 bp)	597
+
 contigs (>= 25000 bp)	177
 contigs (>= 50000 bp)	74
 Largest contig	1615666
