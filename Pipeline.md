@@ -141,6 +141,29 @@ We then train our hmm model, specifying species as arabidopsis, a relative to du
 `etraining --species=arabidopsis augustus.gbk.train`
 `augustus --species=arabidopsis augustus.gbk.test | tee first_training.out`
 
-The parameters of the model is optimized with the following command. This is supposed to take a while, but we experianced extreme computation time, we recieved time-out after 20h on 4 cores. This lead us to believe that there is something wrong. With time running out and no apparent solutions for neither the problems with SNAP or AUGUSTUS, we in discussion with the TAs decided to download 
+The parameters of the model is optimized with the following command:
 
 `optimize_augustus.pl --species=arabidopsis augustus.gbk.train`
+
+This is supposed to take a while, but we experianced extreme computation time, we recieved time-out after 20h on 4 cores. This lead us to believe that there is something wrong. With time running out and no apparent solutions for neither the problems with SNAP or AUGUSTUS, we in discussion with the TAs decided to download the annotation from the paper at NCBI (https://www.ncbi.nlm.nih.gov/sviewer/viewer.cgi?tool=portal&save=file&log$=seqview&db=nuccore&report=gff3&id=1243892975&). This would hopefully allow for less problems with further analyses and allow us to finish in time.
+
+This however meant that we needed to perform a new alignment with tophat, since our previous tophat alignments were based on our genome assembly, whereas the gff3 annotation file we downloaded is based on the 1 contig assembly from the paper. The steps from above, with bowtie indexing, tophat alignment and sorting was performed for the assembly from the paper.
+
+The next step was to do RNA-seq reads map counting with htseq-count. This counts the mapped reads from our transcriptome alignments for each feature(gene eg.) that is contained in the annotation file. htseq-count requires gtf format of the annotation, so our gff3 file was converted using cufflinks:
+
+`gffread sequence.gff3 -T -o scaffold-11.gtf`
+
+We then proceeded to htseq-count, but all reads were mapped to __no_feature initially. This was later discovered to rise from a name mismatch between the bam files with our alignments and the gft file. The scaffold name was formatted differently. Thus, that name was changed for all rows in the gtf files in a text editor(Notepad++). htseq-count was then performing correctly using following command to count on all alignment files:
+
+`for file in /home/maen5548/genome-analysis-2019/data/derived-data/sorted_tophat_from_paper/*`
+`do`
+        `output=$(basename $file)`
+        `htseq-count \`
+        `-r pos \`
+        `-o /home/maen5548/genome-analysis-2019/analysis/htseq_count_output/htseq_output_$output \`
+        `-f bam \`
+        `-t CDS \`
+         `$file \`
+        `/home/maen5548/genome-analysis-2019/analysis/annotation_from_paper/scaffold-11.gtf > htseq_count_text_$output`
+`done`
+  
