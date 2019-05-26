@@ -79,8 +79,6 @@ The following output was generated from transrate:
 
 Contig metrics:
 
------------------------------------
-
 n seqs                        24280
 
 smallest                        201
