@@ -36,7 +36,7 @@ The bam file was then used in pilon together with the original assembly running 
 `pilon --genome /home/maen5548/genome-analysis-2019/data/derived-data/scaffold-11_canu_assembly_2019-04-04/scaffold-11.contigs.fasta --bam /home/maen5548/genome-analysis-2019/data/derived-data/BWA/BWA-mem_scaffold-11_short_read_alignment_2019-04-05_sorted.bam --diploid --threads 4 --output /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_pilon_corrected_2019-04-11.fasta`
 
 ## Transcriptome assembly
-#Trimming
+###Trimming
 One pair of reads were untrimmed and was therefore trimmed in paired mode using trimmomatic as follows:
 
 `java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE -threads 2 \
@@ -48,7 +48,7 @@ FastQC was performed before and after trimming to evaluate the trimming, this pr
 
 `fastqc /home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/untrimmed/ /home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/trimmed/`
 
-# Mapping 
+### Mapping 
 The trimmed paired-end transcripts first have to be mapped individually to the corrected genome assembly using Tophat. Before aligning with Tophat the transcipt reads files were indexed with bowtie by, in the folder containing the files, running:
 
 `bowtie2-build /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_pilon_corrected_2019-04-11.fasta \`
@@ -149,6 +149,8 @@ This is supposed to take a while, but we experianced extreme computation time, w
 
 This however meant that we needed to perform a new alignment with tophat, since our previous tophat alignments were based on our genome assembly, whereas the gff3 annotation file we downloaded is based on the 1 contig assembly from the paper. The steps from above, with bowtie indexing, tophat alignment and sorting was performed for the assembly from the paper.
 
+
+## Differential expression analysis
 The next step was to do RNA-seq reads map counting with htseq-count. This counts the mapped reads from our transcriptome alignments for each feature(gene eg.) that is contained in the annotation file. htseq-count requires gtf format of the annotation, so our gff3 file was converted using cufflinks:
 
 `gffread sequence.gff3 -T -o scaffold-11.gtf`
