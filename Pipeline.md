@@ -79,7 +79,7 @@ To get a hint of the transcriptome assembly transrate was used to get some basic
 
 ## Annotation
 ### Transcriptome and protein evidence
-The annotation was performed using the assembled transcriptome and protein from a related species G. blabla as evidence and the maker2 pipeline. First we need to create control files for maker by running:
+The annotation was performed using the assembled transcriptome and protein from a related species _G. arboreum_ as evidence and the maker2 pipeline. First we need to create control files for maker by running:
 
 `maker -CTL`
 
