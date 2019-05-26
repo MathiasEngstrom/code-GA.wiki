@@ -1,13 +1,13 @@
 # Organisation
 First a file system was created that contained three mayor directories:
-* data, containing raw-data and derived-data directories. The raw-data with all the raw sequence reads, pac-bio, illumina and transcriptome reads. The derived-data with all assemblies and other data produced from the raw-data.
+* data, containing raw-data and derived-data directories. The raw-data with all the raw sequence reads, pac-bio, illumina paired-end and transcriptome reads (illumina paired-end). The derived-data with all assemblies and other data produced from the raw-data.
 * analyses, containing the results from analyses such as genome annotation, quality controls etc.
 * code-GA, containing all shell scripts that were used to run all programs. Connected to github.
 
 # Assemblies and analyses
 ## Genome assembly
 ###  Long read assembly with Canu
-The genome assembly was done with canu using default settings, except for correctedErrorRate parameter which was set to 1% below default, as suggested by the documentation if you had very high coverage which we had, 150x. The following code was ran:
+The genome assembly was done with canu, since we had long reads data, using default settings, except for correctedErrorRate parameter which was set to 1% below default, as suggested by the documentation if you had very high coverage which we had, 150x. The following code was ran:
 
 `canu \`
 `-p scaffold-11 -d /home/maen5548/genome-analysis-2019/data/derived-data/scaffold-11_canu_assembly_2019-04-04 \`
