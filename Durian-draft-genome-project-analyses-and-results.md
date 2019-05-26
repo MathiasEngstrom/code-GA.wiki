@@ -78,24 +78,43 @@ Like with the genome assembly, it is important to perform a quality assesment of
 The following output was generated from transrate:
 
 Contig metrics:
+
 -----------------------------------
+
 n seqs                        24280
+
 smallest                        201
+
 largest                       19410
+
 n bases                    27272827
+
 mean len                    1123.26
+
 n under 200                       0
+
 n over 1k                      7176
+
 n over 10k                       34
+
 n with orf                     5259
+
 mean orf percent              34.04
+
 n90                             403
+
 n70                            1174
+
 n50                            2463
+
 n30                            3743
+
 n10                            6153
+
 gc                             0.37
+
 bases n                           0
+
 proportion n                    0.0
 
 # Differential gene expression analysis
