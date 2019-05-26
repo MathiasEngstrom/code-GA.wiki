@@ -5,13 +5,9 @@ After an assembly has been made, it is important to evaluate the results. A key 
 The following are the results from QUAST. The assembly is to my knowledge not terrible with a N50 of 291731 and no no contigs under 1000 bp long. However, compared to the the assembly from the paper, which is a single contig it is very fragmented. It was expected to be more fragmented, since in the article they claim they performed an assembly with CANU but discarded it because it was more fragmented than the FALCON assembly. We discarded our assembly in belief that it was how fragmented it was that caused the problems we experienced with the annotation. This however turned out not to be the problem, and I think our original assembly was to be considered quite adequate.
 
 Statistics without reference	scaffold_11_pilon_corrected
-
 contigs	790
-
 contigs (>= 0 bp)	790
-
 contigs (>= 1000 bp)	790
-
 contigs (>= 5000 bp)	756
 
 contigs (>= 10000 bp)	597
