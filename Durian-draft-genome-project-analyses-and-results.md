@@ -61,4 +61,6 @@ We evaluated the reads quality on one of the transcriptome samples, before and a
 From the plots provided from FastQC we concluded that the reads were of good quality even before trimming, but trimming also improved the quality.
 
 # Annotation
-To find out the functions of the genome, i.e genes etc., we perform a genome annotation. This uses the transciptome and related protein evidence to create models to assign putative genes. It is quite hard to postulate hypothesis for what we might find, since we only have a subset of the entire genome. Things to expect however are general genes necessary for metabolism, and since we are working with a plant, a good sign that we have sensible results would be genes related to photosynthesis, assuming that these are on our part of the genome.
+To find out the functions of the genome, i.e genes etc., we perform a genome annotation. This uses the transciptome and related protein evidence to create models to assign putative genes. It is quite hard to postulate hypothesis for what we might find, since we only have a subset of the entire genome. Things to expect however are general genes necessary for metabolism, and since we are working with a plant, a good sign that we have sensible results would be genes related to photosynthesis, assuming that these are in our part of the genome. This would be performed using the maker2 pipeline, which consists of series of steps to train and improve the models used for gene prediction.
+
+
