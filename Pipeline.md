@@ -85,13 +85,17 @@ masker_exe.ctl
 maker_opts.ctl
  
 The maker_opts.ctl file was altered like this:
+
 `genome= /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_pilon_corrected_2019-04-11.fasta`
-Specifying the genome to be annotated
+
+Specifying the genome to be annotated.
 
 `est=/home/maen5548/genome-analysis-2019/data/derived-data/trinity_transcriptome_assemblies/trinity_transcriptome_assembly_out_merged_2019-05-02/Trinity-GG.fasta`
+
 Specifying the transcriptome assembly used as evidence for the annotation.
 
 `protein= #/home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/g_arboreum_proteins.fasta`
+
 Specifying protein fasta files to be used as evidence. This is a set of 34303 protein sequences from G. arboreum from NCBI.
 
 `est2genome=1`
