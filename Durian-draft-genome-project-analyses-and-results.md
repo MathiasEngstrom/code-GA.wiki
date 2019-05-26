@@ -52,13 +52,19 @@ N's	0
 N's per 100 kbp	0
 
 ![Cumulative length](https://github.com/MathiasEngstrom/code-GA/blob/master/cumulative_length.PNG)
+Figure 1: Cumulative length of the assembly contigs.
 
 # FastQC evaluation of transcriptome reads
 We evaluated the reads quality on one of the transcriptome samples, before and after trimming. This is done to make sure that our reads are of sufficient quality to not provide false information. Trimming removes adapter sequences and the end of reads, which is of poorer quality. We should thus see an improved quality after trimming.
 
 ## Results
-From the plots provided from FastQC we concluded that the reads were of good quality even before trimming, but trimming also improved the quality.
+From the plots provided from FastQC we concluded that the reads were of quite good quality even before trimming (Figure 2), but trimming also improved the quality (Figure 3).
 
+![](https://github.com/MathiasEngstrom/code-GA/blob/master/untrimmed_fastqc.PNG)
+Figure 2: Quality score per base before trimming. We want to be within the green zone.
+
+![](https://github.com/MathiasEngstrom/code-GA/blob/master/trimmed_fastqc.PNG)
+Figure 3: Quality score per base after trimming. We want to be within the green zone.
 # Annotation
 To find out the functions of the genome, i.e genes etc., we perform a genome annotation. This uses the transciptome and related protein evidence to create models to assign putative genes. It is quite hard to postulate hypothesis for what we might find, since we only have a subset of the entire genome. Things to expect however are general genes necessary for metabolism, and since we are working with a plant, a good sign that we have sensible results would be genes related to photosynthesis, assuming that these are in our part of the genome. This would be performed using the maker2 pipeline, which consists of series of steps to train and improve the models used for gene prediction.
 
