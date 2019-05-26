@@ -74,6 +74,7 @@ For trinity we used a genome guided assembly with our genome assembly as referen
 `Trinity --genome_guided_bam /home/maen5548/genome-analysis-2019/data/derived-data/top_hat_transcript_alignment_sorted/sorted_merged_tophat_align_2019-05-02.bam --genome_guided_max_intron 10000 --max_memory 20G --CPU 4 --output /home/maen5548/genome-analysis-2019/data/derived-data/trinity_transcriptome_assemblies/trinity_transcriptome_assembly_out_merged_2019-05-02`
 
 ## Annotation
+### Transcriptome and protein evidence
 The annotation was performed using the assembled transcriptome and protein from a related species G. blabla as evidence and the maker2 pipeline. First we need to create control files for maker by running:
 
 `maker -CTL`
@@ -122,16 +123,18 @@ Further commands produce the export.ann and export.dna files necessary for SNAP 
 `fathom uni.ann uni.dna -export 1000 -plus `
 `forge export.ann export.dna`
 
+### SNAP
 Next step would be to create an HMM using these files and SNAP. This was done by running:
 
 `hmm-assembler.pl /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_pilon_corrected_2019-04-11.fasta . > scaffold-11_pilon_corrected_2019-04-11.hmm`
 
 Maker was then run, changing the maker_opts.ctl file to only use the hmm for predictions. However, this resulted in 0 genes after performing the susequent steps from above. The reason for this remains unknown, as the files that are used to create genome.ann and genome.dna are not empty, while these become empty. 
 
-Because of a miss in communication, we did not perform an assembly evaluation, but at this point where things started to not work, we did put our assembly through Quast, which revealed that our assembly was quite poor, consisting of about 700 contigs, this also revealed that the parameter correctedErrorRate probaly should not have been lowered, since my assembly was even more fragmented than others with the same scaffold. The scaffold from the paper is in fact 1 contig. To see if this could be the reason behind SNAP failing, we used the scaffold from the paper instead(https://www.ncbi.nlm.nih.gov/sviewer/viewer.cgi?tool=portal&save=file&log$=seqview&db=nuccore&report=fasta&id=1242929165&extrafeat=null&conwithfeat=on&hide-cdd=on). However, this did not solve the problem. But we continued with this as our assembly anyway in hopes that we could avoid more seemingly arbitrary errors.
+Because of a miss in communication, we did not perform an assembly evaluation, but at this point where things started to not work, we did put our assembly through Quast, which revealed that our assembly was quite fragmented compared to the one from the original paper, consisting of about 700 contigs, this also revealed that the parameter correctedErrorRate probably should not have been lowered, since my assembly was even more fragmented than others with the same scaffold. The scaffold from the paper is in fact 1 contig. To see if this could be the reason behind SNAP failing, we used the scaffold from the paper instead(https://www.ncbi.nlm.nih.gov/sviewer/viewer.cgi?tool=portal&save=file&log$=seqview&db=nuccore&report=fasta&id=1242929165&extrafeat=null&conwithfeat=on&hide-cdd=on). However, this did not solve the problem. But we continued with this as our assembly anyway in hopes that we could avoid more seemingly arbitrary errors.
 
 Because of this we moved on with the initial prediction to use in the gene predictor AUGUSTUS.
 
+### AUGUSTUS
 The file format need to be changed from ZFF to GBK for AUGUSTUS to work with. This was done with a imported perl script:
 
 `zff2augustus_gbk.pl > augustus.gbk`
@@ -152,7 +155,6 @@ The parameters of the model is optimized with the following command:
 This is supposed to take a while, but we experianced extreme computation time, we recieved time-out after 20h on 4 cores. This lead us to believe that there is something wrong. With time running out and no apparent solutions for neither the problems with SNAP or AUGUSTUS, we in discussion with the TAs decided to download the annotation from the paper at NCBI (https://www.ncbi.nlm.nih.gov/sviewer/viewer.cgi?tool=portal&save=file&log$=seqview&db=nuccore&report=gff3&id=1243892975&). This would hopefully allow for less problems with further analyses and allow us to finish in time. We also downloaded the corresponding file with protein sequnces(https://www.ncbi.nlm.nih.gov/sviewer/viewer.cgi?tool=portal&save=file&log$=seqview&db=nuccore&report=fasta_cds_aa&id=1243892975&), and loaded to EGGnogMapper for protein identification.
 
 This however meant that we needed to perform a new alignment with tophat, since our previous tophat alignments were based on our genome assembly, whereas the gff3 annotation file we downloaded is based on the 1 contig assembly from the paper. The steps from above, with bowtie indexing, tophat alignment and sorting was performed for the assembly from the paper.
-
 
 ## Differential expression analysis
 The next step was to do RNA-seq reads map counting with htseq-count. This counts the mapped reads from our transcriptome alignments for each feature(gene eg.) that is contained in the annotation file. htseq-count requires gtf format of the annotation, so our gff3 file was converted using cufflinks:
