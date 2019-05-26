@@ -75,6 +75,7 @@ We experienced much difficulties with the software in this analysis. Seemingly r
 Like with the genome assembly, it is important to perform a quality assesment of the transcriptome assembly. Similar properties can be investigated to asses how fragmented the assembly is etc. These basic statistics only give a brief sanity check, and more analyses should in practise be performed to asses the quality.
 
 ## Results
+An interesting metric to look at is the number of contigs, which indicates that the number of transcripts seems to be within a reasonable span, not extremly large or extremly small, less than 500 and more than 100 000 is implausable according to transrate, however this is of course highly dependent on organism.
 The following output was generated from transrate:
 
 Contig metrics:
