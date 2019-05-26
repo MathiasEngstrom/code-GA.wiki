@@ -36,7 +36,7 @@ The bam file was then used in pilon together with the original assembly running 
 `pilon --genome /home/maen5548/genome-analysis-2019/data/derived-data/scaffold-11_canu_assembly_2019-04-04/scaffold-11.contigs.fasta --bam /home/maen5548/genome-analysis-2019/data/derived-data/BWA/BWA-mem_scaffold-11_short_read_alignment_2019-04-05_sorted.bam --diploid --threads 4 --output /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_pilon_corrected_2019-04-11.fasta`
 
 ## Transcriptome assembly
-###Trimming
+### Trimming
 One pair of reads were untrimmed and was therefore trimmed in paired mode using trimmomatic as follows:
 
 `java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE -threads 2 \
