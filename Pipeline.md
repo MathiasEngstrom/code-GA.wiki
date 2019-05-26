@@ -33,7 +33,7 @@ The file was then sorted and indexed which is required by pilon:
 
 The bam file was then used in pilon together with the original assembly running the following code:
 
-pilon --genome /home/maen5548/genome-analysis-2019/data/derived-data/scaffold-11_canu_assembly_2019-04-04/scaffold-11.contigs.fasta --bam /home/maen5548/genome-analysis-2019/data/derived-data/BWA/BWA-mem_scaffold-11_short_read_alignment_2019-04-05_sorted.bam --diploid --threads 4 --output /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_pilon_corrected_2019-04-11.fasta
+`pilon --genome /home/maen5548/genome-analysis-2019/data/derived-data/scaffold-11_canu_assembly_2019-04-04/scaffold-11.contigs.fasta --bam /home/maen5548/genome-analysis-2019/data/derived-data/BWA/BWA-mem_scaffold-11_short_read_alignment_2019-04-05_sorted.bam --diploid --threads 4 --output /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_pilon_corrected_2019-04-11.fasta`
 
 ## Transcriptome assembly
 #Trimming
@@ -44,7 +44,7 @@ One pair of reads were untrimmed and was therefore trimmed in paired mode using 
 /home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/untrimmed/SRR6040095_scaffold_11.2.fastq.gz \
 -baseout SRR6040095_scaffold_11.2.fastq.gz LEADING:3 TRAILING:3`
 
-FastQC was per formed before and after trimming to evaluate the trimming, this provides graphical information about read quality, following command was run in a designated folder:
+FastQC was performed before and after trimming to evaluate the trimming, this provides graphical information about read quality, following command was run in a designated folder:
 
 `fastqc /home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/untrimmed/ /home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/trimmed/`
 
@@ -54,14 +54,13 @@ The trimmed paired-end transcripts first have to be mapped individually to the c
 `bowtie2-build /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_pilon_corrected_2019-04-11.fasta \`
 `scaffold-11_pilon_corrected_2019-04-12`
 
-Tophat was run as follows, creating alignment bam files for each of the transcript data, stem, root, aril from King Musang and blabla:
+Tophat was run as follows, creating alignment bam files for each of the transcript data:
 
-`for file in /home/erol7379/genome_analysis/data/raw_data/transcriptome/trimmed/*_10.1.fastq.gz`
-`do `
-	`file2="$(sed 's/_10\.1/_10.2/' <<<$file)"`
-	`output=$(basename $file)`
-	`tophat -o /home/maen5548/genome-analysis-2019/data/derived data/top_hat_transcript_alignment/tophat_out_${output%.fastq.gz} \`
-	`-p 4 /home/maen5548/genome-analysis-2019/data/derived-data/bowtie_index $file $file2`
+`for file in /home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/trimmed/*_11.1.fastq.gz`
+`do`
+        `file2="$(sed 's/_11\.1/_11.2/' <<<$file)"`
+        `output=$(basename $file)`
+        `tophat -o /home/maen5548/genome-analysis-2019/data/derived-data/top_hat_transcript_alignment/tophat_out_${output%.fastq.gz} -p 4 /home/maen5548/genome-analysis-2019/data/derived-data/bowtie_index/scaffold-11_pilon_corrected_2019-04-11.fasta $file $file2`
 `done`
 
 The alignments were then merged and then sorted using samtools to create a reference transcriptome assembly using Trinity as follows (In the folder containing the alignment files):
@@ -69,6 +68,10 @@ The alignments were then merged and then sorted using samtools to create a refer
 `samtools merge merged_tophat_align_2019-05-02.bam *.bam`
 
 `samtools sort merged_tophat_out.bam -o sorted_merged_tophat_align_2019-05-02.bam`
+
+For trinity we used a genome guided assembly with our genome assembly as reference:
+
+`Trinity --genome_guided_bam /home/maen5548/genome-analysis-2019/data/derived-data/top_hat_transcript_alignment_sorted/sorted_merged_tophat_align_2019-05-02.bam --genome_guided_max_intron 10000 --max_memory 20G --CPU 4 --output /home/maen5548/genome-analysis-2019/data/derived-data/trinity_transcriptome_assemblies/trinity_transcriptome_assembly_out_merged_2019-05-02`
 
 ## Annotation
 The annotation was performed using the assembled transcriptome and protein from a related species G. blabla as evidence and the maker2 pipeline. First we need to create control files for maker by running:
@@ -82,7 +85,7 @@ masker_exe.ctl
 maker_opts.ctl
  
 The maker_opts.ctl file was altered like this:
-`genome= /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_from_paper.fasta`
+`genome= /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_pilon_corrected_2019-04-11.fasta`
 Specifying the genome to be annotated
 
 `est=/home/maen5548/genome-analysis-2019/data/derived-data/trinity_transcriptome_assemblies/trinity_transcriptome_assembly_out_merged_2019-05-02/Trinity-GG.fasta`
@@ -135,7 +138,9 @@ We split the set randomly into training and test set via:
 
 We then train our hmm model, specifying species as arabidopsis, a relative to durian. We then test our model, saving the results for later comparison.
 
-etraining --species=arabidopsis augustus.gbk.train
-augustus --species=arabidopsis augustus.gbk.test | tee first_training.out
+`etraining --species=arabidopsis augustus.gbk.train`
+`augustus --species=arabidopsis augustus.gbk.test | tee first_training.out`
 
+The parameters of the model is optimized with the following command. This is supposed to take a while, but we experianced extreme computation time, we recieved time-out after 20h on 4 cores. This lead us to believe that there is something wrong. With time running out and no apparent solutions for neither the problems with SNAP or AUGUSTUS, we in discussion with the TAs decided to download 
 
+`optimize_augustus.pl --species=arabidopsis augustus.gbk.train`
