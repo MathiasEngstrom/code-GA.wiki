@@ -49,7 +49,7 @@ FastQC was performed before and after trimming to evaluate the trimming, this pr
 `fastqc /home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/untrimmed/ /home/maen5548/genome-analysis-2019/data/raw-data/transcriptome/trimmed/`
 
 ### Mapping 
-The trimmed paired-end transcripts first have to be mapped individually to the corrected genome assembly using Tophat. Before aligning with Tophat the transcipt reads files were indexed with bowtie by, in the folder containing the files, running:
+The trimmed paired-end transcripts first have to be mapped individually to the corrected genome assembly using Tophat. Before aligning with Tophat the assembly was indexed with bowtie by, in the folder containing the files, running:
 
 `bowtie2-build /home/maen5548/genome-analysis-2019/data/derived-data/pilon_corrected_assembly/scaffold-11_pilon_corrected_2019-04-11.fasta \`
 `scaffold-11_pilon_corrected_2019-04-12`
