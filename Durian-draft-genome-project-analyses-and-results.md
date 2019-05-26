@@ -29,4 +29,4 @@ Mismatches
 N's	0
 N's per 100 kbp	0
 
-![](https://imgur.com/scelDpc)
+![](<blockquote class="imgur-embed-pub" lang="en" data-id="scelDpc"><a href="https://imgur.com/scelDpc">View post on imgur.com</a></blockquote><script async src="//s.imgur.com/min/embed.js" charset="utf-8"></script>)
