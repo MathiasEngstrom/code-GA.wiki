@@ -11,16 +11,13 @@ The sequence data consists of PacBio long reads. The genome will be assembled us
 The assembly will be corrected with Illumina short reads using Pilon, approximate time is 30 min on 2 cores. Prior to this step, we need to align the paired-end short reads to the assembly using BWA-MEM.
 
 ### Assembly evaluation
-We will run quastand to evaluate the assembly, which provides a range of statistics, for example number of contigs, N50 etc. This can be compared with the assembly from the papers statistics.
+We will run quast to evaluate the assembly, which provides a range of statistics, for example number of contigs, N50 etc. This can be compared with the assembly from the papers statistics.
 
 ## Structural and functional annotation.
 These steps are entirely dependent on the genome assembly.
 
 ### Genome annotation 
 Annotation will be performed using the Maker2 pipeline, approximate time is 12h (4 cores), 6h (4 cores). This will predict what genes are present in the genome and their function. Should be completed by 2/5.
-
-### Coverage analysis
-Coverage analysis will be performed by mapping the Illumina short reads to the assembly. Approximate time 1h on 2 cores.
 
 ## Transcriptome assembly
 The de novo transcript assembly can be done independently from the genome assembly. Should be completed by 24/4.
